@@ -42,10 +42,29 @@ class FontAwesome extends MoonShineComponent
     protected function viewData(): array
     {
         return [
-            'slot'  => new ComponentSlot($this->icon),
-            'color' => $this->color instanceof Color ? $this->color->value : (string) $this->color,
-            'class' => $this->class,
+            'slot' => new ComponentSlot($this->icon),
         ];
+    }
+
+    /**
+     * Runs after systemViewData (public properties), so it has the final say
+     * and the raw Color enum never reaches the blade as a string.
+     *
+     * @param  array<string, mixed>  $data
+     * @return array<string, mixed>
+     */
+    protected function prepareViewData(array $data): array
+    {
+        // Same mapping as MoonShine UI Icon: enum colors become Tailwind classes
+        $colorClass = $this->color instanceof Color
+            ? 'text-' . $this->color->value
+            : '';
+
+        // Raw CSS color (used in inline style) only for plain strings
+        $data['color'] = $this->color instanceof Color ? '' : (string) $this->color;
+        $data['class'] = trim($this->class . ' ' . $colorClass);
+
+        return $data;
     }
 
     public function toString(): string

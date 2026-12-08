@@ -1,5 +1,5 @@
 @props([
-    'color' => 'black',
+    'color' => '',
     'class' => '',
 ])
-<span {{ $attributes->merge(['class' => $class]) }} style="color: {{ $color }}"><i class="{{ $slot }}"></i></span>
+<span {{ $attributes->merge(['class' => $class]) }} @if($color !== '') style="color: {{ $color }}" @endif><i class="{{ $slot }}"></i></span>
