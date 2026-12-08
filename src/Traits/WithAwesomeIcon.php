@@ -31,7 +31,7 @@ trait WithAwesomeIcon
      * @throws Throwable
      */
     public function getIcon(
-        int          $size = 8,
+        ?int         $size = null,
         Color|string $color = '',
         array        $attributes = []
     ): string

@@ -7,8 +7,9 @@
         "prettier": "npx prettier --write 'resources/**/*.{css,js,yml}' '!**/views' '!**/dist' '!**/vendor'"
     },
     "devDependencies": {
-        "vite": "^5.4.14",
-        "laravel-vite-plugin": "^1.0.0"
+        "@fortawesome/fontawesome-free": "^7.1.0",
+        "laravel-vite-plugin": "^1.0.0",
+        "vite": "^5.4.14"
     },
     "dependencies": {
         "postcss": "^8.4.21",

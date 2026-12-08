@@ -12,7 +12,7 @@ export default defineConfig({
                 assetFileNames: file => {
                     let ext = file.name.split('.').pop()
                     if (file.name === 'all.min.css') {
-                        return 'css/all.min.css'
+                        return 'css/moonshine-fontawesome.css'
                     }
                     if (ext === 'css') {
                         return 'css/moonshine-fontawesome.css'

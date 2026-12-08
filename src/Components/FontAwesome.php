@@ -42,7 +42,9 @@ class FontAwesome extends MoonShineComponent
     protected function viewData(): array
     {
         return [
-            'slot' => new ComponentSlot($this->icon),
+            'slot'  => new ComponentSlot($this->icon),
+            'color' => $this->color instanceof Color ? $this->color->value : (string) $this->color,
+            'class' => $this->class,
         ];
     }
 

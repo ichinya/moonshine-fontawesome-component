@@ -1,6 +1,6 @@
 # MoonShine FontAwesomeIcon Component for [MoonShine Laravel admin panel](https://moonshine-laravel.com)
 
-![PHP](https://img.shields.io/badge/PHP-^8.2-blue.svg?style=flat)
+![PHP](https://img.shields.io/badge/PHP-^8.3-blue.svg?style=flat)
 
 ### Requirements
 
@@ -11,6 +11,7 @@
 | 2.0+      | 1.0             |             |
 | 3.0+      | 1.1+            | Color::Blue |
 | 4.0+      | 1.4+            | Color::BLUE |
+| 5.0+      | 1.7+            | Font Awesome 7.1.0 |
 
 
 ## Installation
