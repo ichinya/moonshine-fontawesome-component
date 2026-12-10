@@ -1,0 +1,23 @@
+{
+  "resources/css/all.min.css": {
+    "file": "css/moonshine-fontawesome.css",
+    "src": "resources/css/all.min.css",
+    "isEntry": true
+  },
+  "resources/webfonts/fa-brands-400.woff2": {
+    "file": "webfonts/fa-brands-400.woff2",
+    "src": "resources/webfonts/fa-brands-400.woff2"
+  },
+  "resources/webfonts/fa-regular-400.woff2": {
+    "file": "webfonts/fa-regular-400.woff2",
+    "src": "resources/webfonts/fa-regular-400.woff2"
+  },
+  "resources/webfonts/fa-solid-900.woff2": {
+    "file": "webfonts/fa-solid-900.woff2",
+    "src": "resources/webfonts/fa-solid-900.woff2"
+  },
+  "resources/webfonts/fa-v4compatibility.woff2": {
+    "file": "webfonts/fa-v4compatibility.woff2",
+    "src": "resources/webfonts/fa-v4compatibility.woff2"
+  }
+}
