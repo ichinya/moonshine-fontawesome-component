@@ -12,35 +12,63 @@ use Ichinya\FontAwesome\Traits\WithAwesomeIcon;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Vite;
+use InvalidArgumentException;
 use MoonShine\Laravel\Layouts\AppLayout;
 use MoonShine\Support\Enums\Color;
+use MoonShine\UI\Components\Badge;
+use MoonShine\UI\Fields\Select;
 use PHPUnit\Framework\Attributes\Test;
+use PHPUnit\Framework\Attributes\TestWith;
 
 final class FontAwesomeTest extends TestCase
 {
     #[Test]
-    public function it_renders_icon_without_inline_color_by_default(): void
+    #[TestWith([
+        ['fa-brands fa-telegram'],
+        '<span ><i class="fa-brands fa-telegram"></i></span>',
+    ])]
+    #[TestWith([
+        ['fa-solid fa-star', Color::PRIMARY, 'text-xl'],
+        '<span class="text-xl text-primary"><i class="fa-solid fa-star"></i></span>',
+    ])]
+    #[TestWith([
+        ['<i class="fa-solid fa-star"></i>', 'tomato'],
+        '<span style="color: tomato;"><i class="fa-solid fa-star"></i></span>',
+    ])]
+    #[TestWith([
+        ['fa-solid fa-unknown-icon', 'unknown-color'],
+        '<span style="color: unknown-color;"><i class="fa-solid fa-unknown-icon"></i></span>',
+    ])]
+    public function rendering_methods_produce_the_same_html(array $arguments, string $expected): void
     {
-        $html = trim((string) FontAwesome::make('fa-brands fa-telegram'));
+        $rendered = (string) FontAwesome::make(...$arguments)->render();
 
-        self::assertSame('<span ><i class="fa-brands fa-telegram"></i></span>', $html);
-        self::assertSame($html, trim(FontAwesome::make('fa-brands fa-telegram')->toString()));
+        self::assertSame($expected, trim($rendered));
+        self::assertSame($rendered, (string) FontAwesome::make(...$arguments));
+        self::assertSame($rendered, FontAwesome::make(...$arguments)->toString());
     }
 
     #[Test]
-    public function it_renders_color_enum_as_tailwind_text_class(): void
+    public function to_string_returns_an_empty_string_for_a_missing_view(): void
     {
-        $html = trim((string) FontAwesome::make('fa-brands fa-telegram', Color::PRIMARY, 'text-xl'));
-
-        self::assertSame('<span class="text-xl text-primary"><i class="fa-brands fa-telegram"></i></span>', $html);
+        $icon = FontAwesome::make('fa-solid fa-star')->customView('missing-icon-view');
+        self::assertSame('', $icon->toString());
     }
 
     #[Test]
-    public function it_renders_plain_string_color_as_inline_style(): void
+    public function render_propagates_a_missing_view_error(): void
     {
-        $html = trim((string) FontAwesome::make('fa-brands fa-telegram', 'tomato'));
+        $icon = FontAwesome::make('fa-solid fa-star')->customView('missing-icon-view');
+        $this->expectException(InvalidArgumentException::class);
+        $icon->render();
+    }
 
-        self::assertSame('<span style="color: tomato;"><i class="fa-brands fa-telegram"></i></span>', $html);
+    #[Test]
+    public function string_cast_propagates_a_missing_view_error(): void
+    {
+        $icon = FontAwesome::make('fa-solid fa-star')->customView('missing-icon-view');
+        $this->expectException(InvalidArgumentException::class);
+        (string) $icon;
     }
 
     #[Test]
@@ -89,6 +117,15 @@ final class FontAwesomeTest extends TestCase
     }
 
     #[Test]
+    public function quotes_in_the_color_and_wrapper_class_stay_inside_their_attributes(): void
+    {
+        $html = (string) FontAwesome::make('fa-solid fa-star', 'red" data-tone="warm', 'large" data-size="wide');
+
+        self::assertStringContainsString('style="color: red&quot; data-tone=&quot;warm;"', $html);
+        self::assertStringContainsString('class="large&quot; data-size=&quot;wide"', $html);
+    }
+
+    #[Test]
     public function it_renders_via_blade_component_tag(): void
     {
         self::assertStringContainsString(
@@ -107,6 +144,37 @@ final class FontAwesomeTest extends TestCase
         ));
 
         self::assertSame('<span class="text-lg text-purple"><i class="fa-brands fa-php"></i></span>', $slotHtml);
+
+        $otherMarkup = Blade::render(
+            '<x-moonshine-fontawesome::fontawesome><b>star</b></x-moonshine-fontawesome::fontawesome>'
+        );
+        self::assertStringContainsString('<i class="&lt;b&gt;star&lt;/b&gt;"></i>', $otherMarkup);
+    }
+
+    #[Test]
+    public function a_badge_renders_the_icon_and_label_as_html(): void
+    {
+        $icon = FontAwesome::make('fa-brands fa-telegram', Color::BLUE);
+        $badge = (string) Badge::make($icon . ' Telegram', Color::INFO);
+
+        self::assertStringContainsString('<span class="text-blue"><i class="fa-brands fa-telegram"></i></span>', $badge);
+        self::assertStringContainsString(' Telegram', $badge);
+    }
+
+    #[Test]
+    public function select_escapes_icons_and_badges_in_option_labels(): void
+    {
+        $icon = FontAwesome::make('fa-brands fa-telegram', Color::BLUE);
+        $badge = Badge::make($icon . ' Telegram', Color::INFO);
+        $label = $icon . ' Direct message';
+        $select = (string) Select::make('Channel', 'channel')->options([
+            'telegram' => $badge,
+            'direct' => $label,
+        ]);
+
+        self::assertStringContainsString(e((string) $badge), $select);
+        self::assertStringContainsString(e($label), $select);
+        self::assertStringNotContainsString('<i ', $select);
     }
 
     #[Test]
@@ -117,6 +185,7 @@ final class FontAwesomeTest extends TestCase
 
         $coloredItem = MenuItem::make('/admin', 'FA')->fontAwesomeIcon('fa-solid fa-icons', Color::PRIMARY, 'fa-lg');
         self::assertSame('<span class="fa-lg text-primary"><i class="fa-solid fa-icons"></i></span>', trim($coloredItem->getIcon()));
+        self::assertStringContainsString('<i class="fa-solid fa-icons"></i>', (string) $coloredItem);
 
         $stringColoredItem = MenuItem::make('/admin', 'FA')->fontAwesomeIcon('fa-solid fa-icons', 'red');
         self::assertSame('<span style="color: red;"><i class="fa-solid fa-icons"></i></span>', trim($stringColoredItem->getIcon()));
