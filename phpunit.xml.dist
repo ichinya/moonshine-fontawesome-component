@@ -8,9 +8,6 @@
             <directory suffix="Test.php">./tests</directory>
         </testsuite>
     </testsuites>
-    <php>
-        <env name="APP_KEY" value="base64:2fl+Ktvkfl+Fuz4Qh/A693Q7Y2E4Y4fV6sR6e4h2l3A="/>
-    </php>
     <source>
         <include>
             <directory suffix=".php">src</directory>
