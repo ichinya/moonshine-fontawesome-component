@@ -1,8 +1,18 @@
 {
   "resources/css/all.min.css": {
     "file": "css/moonshine-fontawesome.css",
+    "name": "all.min",
+    "names": [
+      "all.css"
+    ],
     "src": "resources/css/all.min.css",
-    "isEntry": true
+    "isEntry": true,
+    "assets": [
+      "webfonts/fa-brands-400.woff2",
+      "webfonts/fa-regular-400.woff2",
+      "webfonts/fa-solid-900.woff2",
+      "webfonts/fa-v4compatibility.woff2"
+    ]
   },
   "resources/webfonts/fa-brands-400.woff2": {
     "file": "webfonts/fa-brands-400.woff2",
