@@ -1,21 +1,25 @@
 {
     "private": true,
     "name": "moonshine-fontawesome-component",
+    "type": "module",
+    "engines": {
+        "node": "^22.12.0 || ^24.0.0 || >=26.0.0"
+    },
     "scripts": {
         "dev": "vite",
         "build": "vite build",
-        "prettier": "npx prettier --write 'resources/**/*.{css,js,yml}' '!**/views' '!**/dist' '!**/vendor'"
+        "prettier": "prettier --plugin prettier-plugin-tailwindcss --write --no-error-on-unmatched-pattern \"resources/**/*.{css,js,yml}\" \"!**/*.min.css\" \"!**/{views,dist,vendor}/**\""
     },
     "devDependencies": {
-        "@fortawesome/fontawesome-free": "^7.1.0",
+        "@fortawesome/fontawesome-free": "^7.3.1",
         "laravel-vite-plugin": "^3.2.1",
         "vite": "^8.4.2"
     },
     "dependencies": {
-        "postcss": "^8.4.21",
-        "postcss-import": "^15.1.0",
-        "postcss-nested": "^6.0.0",
-        "prettier": "^2.8.4",
-        "prettier-plugin-tailwindcss": "^0.2.4"
+        "postcss": "^8.5.35",
+        "postcss-import": "^17.0.1",
+        "postcss-nested": "^9.0.1",
+        "prettier": "^3.10.3",
+        "prettier-plugin-tailwindcss": "^0.8.1"
     }
 }

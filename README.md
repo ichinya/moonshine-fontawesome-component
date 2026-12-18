@@ -6,13 +6,13 @@
 
 - MoonShine 5.x
 - PHP ^8.4
-- Font Awesome Free 7.1.0 (bundled, no CDN required)
+- Font Awesome Free 7.3.1 (bundled, no CDN required)
 
 ### Version compatibility
 
 | Component version | MoonShine constraint | PHP constraint | Bundled Font Awesome CSS |
 |-------------------|----------------------|----------------|--------------------------|
-| 1.7 (`main`)      | `^5.0`               | `^8.4`         | 7.1.0                    |
+| 1.7 (`main`)      | `^5.0`               | `^8.4`         | 7.3.1                    |
 | 1.4.0             | `^4.0`               | `^8.3`         | 7.1.0                    |
 | 1.3.7             | `^3.10`              | `^8.3`         | 7.1.0                    |
 | 1.3.3–1.3.5       | `^3.10`              | `^8.3`         | 6.7.1                    |
@@ -129,14 +129,19 @@ that call. Calling `getIcon()` again uses the configured menu defaults.
 
 ## Assets
 
-The package ships prebuilt Font Awesome 7.1.0 assets in `public/`
+The package ships prebuilt Font Awesome 7.3.1 assets in `public/`
 (CSS, woff2 webfonts, and Vite `manifest.json`), published by the service provider to
 `public/vendor/moonshine-fontawesome`.
 
-To update Font Awesome or rebuild assets:
+Rebuilding assets requires Node.js 22.12 or later in the 22.x series,
+24.x, or 26 and later. Run `npm ci` and `npm run build` to rebuild from
+the bundled resources.
+
+To refresh the bundled files from the locked Font Awesome version, run
+these commands in Bash with an empty `svgs-full/` directory.
 
 ```bash
-npm install -D @fortawesome/fontawesome-free@7.1.0
+npm ci
 cp node_modules/@fortawesome/fontawesome-free/css/all.min.css resources/css/all.min.css
 cp node_modules/@fortawesome/fontawesome-free/webfonts/*.woff2 resources/webfonts/
 mkdir -p svgs-full
